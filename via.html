@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>via — june ☆</title>
+  <meta name="description" content="the inspiration universe of june — found, saved, source-cited.">
+  <meta name="theme-color" content="#f3ede4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>☆</text></svg>">
+  <style>
+    .via-hero {
+      padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+    }
+    .via-hero h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+    }
+    .via-hero h1 em { font-style: italic; color: var(--rose-deep); }
+    .via-hero .meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-mute); line-height: 1.6; }
+    @media (max-width: 720px) { .via-hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="word">june<span class="star">☆</span></div>
+      <div class="sub">opening via</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="primary">
+    <a class="brand" href="index.html">
+      june<span class="star">☆</span>
+      <small>archive</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="journal.html">journal</a></li>
+      <li><a href="gallery.html">gallery</a></li>
+      <li><a href="via.html">via</a></li>
+      <li><a href="shrine.html">shrine</a></li>
+    </ul>
+    <div class="nav-meta"></div>
+  </nav>
+
+  <main id="main">
+    <h1 class="sr-only">Via — june ☆</h1>
+    <section class="via-hero">
+      <div>
+        <span class="eyebrow">section 04 · via</span>
+        <h2 class="hero-title">found <em>somewhere</em> online.</h2>
+      </div>
+      <div class="meta">
+        <p>a research board that lives inside the site. the things i've saved, the things i've screenshotted, the things i've thought about more than once. nothing here is original. everything is cited.</p>
+        <p class="italic">shuffle ↻ to re-roll the mood.</p>
+      </div>
+    </section>
+
+    <div class="via-filters" id="via-filters"></div>
+    <div class="via-masonry" id="via-grid"></div>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <h4>navigate</h4>
+      <ul>
+        <li><a href="index.html">home</a></li>
+        <li><a href="journal.html">journal</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="via.html">via</a></li>
+        <li><a href="shrine.html">shrine</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>how to add</h4>
+      <ul>
+        <li>edit <code>content.json</code></li>
+        <li>push to via[] array</li>
+        <li>credit the source</li>
+      </ul>
+    </div>
+    <div>
+      <h4>tag cloud</h4>
+      <ul>
+        <li>fashion · film · art</li>
+        <li>place · people · object</li>
+        <li>color · internet</li>
+      </ul>
+    </div>
+    <div class="credit">
+      <span>© june ☆</span>
+      <span>all sources cited — please credit creators</span>
+    </div>
+  </footer>
+
+  <button class="ambient" title="optional ambient sound">
+    <span class="led"></span>
+    <span class="lbl">ambient off</span>
+  </button>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

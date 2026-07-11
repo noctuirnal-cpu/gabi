@@ -1,0 +1,189 @@
+{
+  "site": {
+    "name": "june",
+    "tagline": "a private archive — 2019 → present",
+    "intro": "mostly offline. occasionally honest. always curating.",
+    "mood": "soft focus",
+    "location": "lisbon, sometimes paris",
+    "onlineStatus": "writing in a notebook, not for you",
+    "lastUpdated": "2026-07-09",
+    "visitorCount": 48927,
+    "accents": {
+      "primary": "#d98a9b",
+      "ink": "#1a1a1a",
+      "paper": "#f3ede4",
+      "cream": "#ece3d3"
+    }
+  },
+  "currently": {
+    "listening": "fka twigs — doubtless (on repeat)",
+    "wearing": "a black slip dress and the wrong shoes",
+    "reading": "anne carson — 'autobiography of red'",
+    "watching": "la collectionneuse (eric rohmer, 1967)",
+    "thinking": "about rooms i used to live in",
+    "mood": "tender / nocturnal"
+  },
+  "journal": [
+    {
+      "id": "an-honest-entry",
+      "title": "an honest entry",
+      "date": "2026-07-09",
+      "category": "diary",
+      "mood": "soft focus",
+      "weather": "rain in lisbon",
+      "soundtrack": "radiohead — how to disappear completely",
+      "tags": ["diary", "rain", "lisbon", "21:43"],
+      "layout": "text-annotation",
+      "cover": "assets/img/polaroid1.jpg",
+      "body": [
+        "i keep writing the same sentence over and over in notebooks. something about waiting. something about being bad at waiting. the rain is doing that thing where it doesn't quite commit and i think that is also me.",
+        "i have not slept in two nights but i look incredible which is annoying because i wanted to look terrible so i could justify feeling terrible. now i just feel well-rested and that doesn't fit the narrative."
+      ]
+    },
+    {
+      "id": "a-photo-dump-from-the-coast",
+      "title": "a photo dump from the coast",
+      "date": "2026-07-02",
+      "category": "photo dump",
+      "mood": "salty",
+      "location": "cascais",
+      "tags": ["film", "beach", "polaroid", "summer"],
+      "layout": "photo-dump",
+      "images": [
+        {"src": "assets/img/film1.jpg", "caption": "tuesday, too early"},
+        {"src": "assets/img/film2.jpg", "caption": "her hat"},
+        {"src": "assets/img/film3.jpg", "caption": "the rocks smelled like salt"},
+        {"src": "assets/img/detail1.jpg", "caption": "fingers / cigarette / sea"}
+      ]
+    },
+    {
+      "id": "things-i-saw-in-paris",
+      "title": "things i saw in paris and didn't buy",
+      "date": "2026-06-18",
+      "category": "list",
+      "mood": "restless",
+      "location": "le marais",
+      "tags": ["paris", "fashion", "list", "autumn still"],
+      "layout": "list-collage",
+      "cover": "assets/img/backstage1.jpg",
+      "body": [
+        "a black trench coat at isabel marant that fit in a way i didn't.",
+        "a girl in a taxi eating a madeleine like a movie poster.",
+        "every other person carrying a tiny soft-top baguette.",
+        "a window of nothing at colette, two years too late.",
+        "a boy in a band tee who said nothing to me but i'm still thinking about."
+      ]
+    },
+    {
+      "id": "a-scanned-page",
+      "title": "a scanned page from a notebook i lost",
+      "date": "2026-05-30",
+      "category": "scanned",
+      "mood": "memory",
+      "tags": ["scanned", "notebook", "archival"],
+      "layout": "scanned",
+      "cover": "assets/img/journal-hero.jpg"
+    },
+    {
+      "id": "currently-listening-july",
+      "title": "currently listening, july",
+      "date": "2026-07-01",
+      "category": "playlist",
+      "mood": "late summer",
+      "tags": ["playlist", "music", "monthly"],
+      "layout": "playlist",
+      "playlist": [
+        {"track": "doubtless", "artist": "fka twigs"},
+        {"track": "francesca", "artist": "haze"},
+        {"track": "honey", "artist": "keiyaa"},
+        {"track": "blue line swinger", "artist": "yo la tengo"},
+        {"track": "i will follow", "artist": "bang gang (cover)"}
+      ]
+    },
+    {
+      "id": "an-editorial-on-black",
+      "title": "an editorial on black",
+      "date": "2026-05-12",
+      "category": "editorial",
+      "mood": "all black everything",
+      "tags": ["fashion", "editorial", "black"],
+      "layout": "editorial",
+      "cover": "assets/img/cover1.jpg"
+    },
+    {
+      "id": "private-entry",
+      "title": "(private entry)",
+      "date": "2026-04-30",
+      "category": "private",
+      "mood": "do not read this",
+      "tags": ["private", "shh"],
+      "layout": "private",
+      "body": [
+        "you are not supposed to be here.",
+        "(but stay. just for a second.)"
+      ]
+    }
+  ],
+  "gallery": [
+    {"src": "assets/img/cover1.jpg", "date": "2026-07-09", "location": "lisbon", "camera": "mamiya 7", "caption": "tuesday, on the balcony"},
+    {"src": "assets/img/cover2.jpg", "date": "2026-07-04", "location": "paris", "camera": "contax t2", "caption": "after the show"},
+    {"src": "assets/img/cover3.jpg", "date": "2026-06-30", "location": "lisbon", "camera": "polaroid sx-70", "caption": "smoke break"},
+    {"src": "assets/img/polaroid1.jpg", "date": "2026-06-28", "location": "cascais", "camera": "mamiya 7", "caption": "her, looking away"},
+    {"src": "assets/img/polaroid2.jpg", "date": "2026-06-25", "location": "studio", "camera": "hasselblad", "caption": "no flash"},
+    {"src": "assets/img/polaroid3.jpg", "date": "2026-06-20", "location": "paris", "camera": "leica m6", "caption": "rue saint-honoré"},
+    {"src": "assets/img/polaroid4.jpg", "date": "2026-06-15", "location": "lisbon", "camera": "mamiya 7", "caption": "five pm light"},
+    {"src": "assets/img/film1.jpg", "date": "2026-06-10", "location": "cascais", "camera": "nikon fm2", "caption": "salt"},
+    {"src": "assets/img/film2.jpg", "date": "2026-06-08", "location": "paris", "camera": "contax t2", "caption": "marais"},
+    {"src": "assets/img/film3.jpg", "date": "2026-05-30", "location": "lisbon", "camera": "mamiya 7", "caption": "sleeping in"},
+    {"src": "assets/img/backstage1.jpg", "date": "2026-05-22", "location": "milan", "camera": "iphone", "caption": "before / after"},
+    {"src": "assets/img/backstage2.jpg", "date": "2026-05-19", "location": "milan", "camera": "iphone", "caption": "wardrobe malfunction"},
+    {"src": "assets/img/detail1.jpg", "date": "2026-05-14", "location": "studio", "camera": "hasselblad", "caption": "hands"},
+    {"src": "assets/img/detail2.jpg", "date": "2026-05-10", "location": "lisbon", "camera": "mamiya 7", "caption": "the wall"},
+    {"src": "assets/img/detail3.jpg", "date": "2026-05-04", "location": "paris", "camera": "leica m6", "caption": "a hat"}
+  ],
+  "via": [
+    {"src": "assets/img/via1.jpg", "tag": "objects", "via": "found at a flea market", "saved": "2026-07-08"},
+    {"src": "assets/img/via2.jpg", "tag": "fashion", "via": "isabel marant, ss23", "saved": "2026-07-05"},
+    {"src": "assets/img/via3.jpg", "tag": "film", "via": "eric rohmer, la collectionneuse", "saved": "2026-07-04"},
+    {"src": "assets/img/via4.jpg", "tag": "music", "via": "fka twigs — magazines (live)", "saved": "2026-07-02"},
+    {"src": "assets/img/via5.jpg", "tag": "fashion", "via": "off-duty, milan 2019", "saved": "2026-06-30"},
+    {"src": "assets/img/via6.jpg", "tag": "place", "via": "cascais in june", "saved": "2026-06-28"},
+    {"src": "assets/img/via7.jpg", "tag": "color", "via": "the dress in question", "saved": "2026-06-25"},
+    {"src": "assets/img/via8.jpg", "tag": "object", "via": "thrift store, lisbon", "saved": "2026-06-20"},
+    {"src": "assets/img/via9.jpg", "tag": "art", "via": "agnes martin, on my wall", "saved": "2026-06-18"},
+    {"src": "assets/img/via10.jpg", "tag": "internet", "via": "found on a blog that no longer exists", "saved": "2026-06-15"},
+    {"src": "assets/img/via11.jpg", "tag": "place", "via": "paris at dusk", "saved": "2026-06-10"},
+    {"src": "assets/img/via12.jpg", "tag": "fashion", "via": "the row, fw24", "saved": "2026-06-04"},
+    {"src": "assets/img/polaroid2.jpg", "tag": "people", "via": "a girl i met once", "saved": "2026-06-01"},
+    {"src": "assets/img/detail2.jpg", "tag": "detail", "via": "an angle", "saved": "2026-05-28"},
+    {"src": "assets/img/film1.jpg", "tag": "place", "via": "ocean in late spring", "saved": "2026-05-22"},
+    {"src": "assets/img/cover3.jpg", "tag": "people", "via": "the smoking section", "saved": "2026-05-18"},
+    {"src": "assets/img/via7.jpg", "tag": "color", "via": "tried to match this", "saved": "2026-05-15"},
+    {"src": "assets/img/via9.jpg", "tag": "art", "via": "a frame from a dream", "saved": "2026-05-10"}
+  ],
+  "shrine": {
+    "stickers": ["✦", "♡", "★", "✿", "☾", "✧", "꒰", "꒱", "✿", "◌"],
+    "badges": [
+      {"label": "best viewed in firefox", "href": "#"},
+      {"label": "made by hand", "href": "#"},
+      {"label": "est. 2019", "href": "#"},
+      {"label": "no ai", "href": "#"},
+      {"label": "june approves", "href": "#"},
+      {"label": "soft web", "href": "#"}
+    ],
+    "webring": [
+      {"name": "mira's attic", "href": "#"},
+      {"name": "lila babii — 2007", "href": "#"},
+      {"name": "the soft archive", "href": "#"},
+      {"name": "nocturnal notes", "href": "#"}
+    ],
+    "playlist": [
+      "fka twigs — doubtless",
+      "kelela — refraction",
+      "cocteau twins — cherokee",
+      "ariel pink — round and round",
+      "clairo — amoeba",
+      "mazzy star — fade into you"
+    ]
+  }
+}

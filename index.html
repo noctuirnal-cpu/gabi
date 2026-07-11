@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>june ☆ — a private archive</title>
+  <meta name="description" content="a private archive. mostly offline. occasionally honest. always curating.">
+  <meta name="theme-color" content="#f3ede4">
+  <meta property="og:title" content="june ☆ — a private archive">
+  <meta property="og:description" content="mostly offline. occasionally honest. always curating.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>☆</text></svg>">
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <!-- loading curtain -->
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="word">june<span class="star">☆</span></div>
+      <div class="sub">opening the archive</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="primary">
+    <a class="brand" href="index.html">
+      june<span class="star">☆</span>
+      <small>archive</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="journal.html">journal</a></li>
+      <li><a href="gallery.html">gallery</a></li>
+      <li><a href="via.html">via</a></li>
+      <li><a href="shrine.html">shrine</a></li>
+    </ul>
+    <div class="nav-meta"></div>
+  </nav>
+
+  <!-- slow marquee ribbon — the heartbeat of the site -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>last updated <span class="last-updated">—</span></span><span class="sep">✦</span>
+      <span>archive entry №0042</span><span class="sep">♡</span>
+      <span>no new entries today</span><span class="sep">✿</span>
+      <span>est. 2019</span><span class="sep">★</span>
+      <span>currently in lisbon</span><span class="sep">◌</span>
+      <span>do not distribute</span><span class="sep">☾</span>
+      <span>last updated <span class="last-updated">—</span></span><span class="sep">✦</span>
+      <span>archive entry №0042</span><span class="sep">♡</span>
+      <span>no new entries today</span><span class="sep">✿</span>
+      <span>est. 2019</span><span class="sep">★</span>
+      <span>currently in lisbon</span><span class="sep">◌</span>
+      <span>do not distribute</span><span class="sep">☾</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- COVER -->
+    <section class="cover">
+      <div class="cover-meta">
+        <div class="cover-stamp"></div>
+        <span class="eyebrow">a private archive · 2019 → present</span>
+        <h1>june, <em>in her</em> room.</h1>
+        <p class="lede" id="intro-lede">mostly offline. occasionally honest. always curating.</p>
+        <div class="cover-actions">
+          <a class="read-more" href="journal.html">read the journal →</a>
+          <button class="link-btn" id="shuffle-post">↻ shuffle an entry</button>
+        </div>
+        <span class="scroll-hint">scroll, slowly</span>
+      </div>
+
+      <figure class="cover-image">
+        <div class="tape"></div>
+        <img src="assets/img/cover1.jpg" alt="june, off-duty, lisbon">
+        <figcaption class="caption">tuesday, on the balcony — july 2026</figcaption>
+      </figure>
+    </section>
+
+    <!-- LATEST ENTRY -->
+    <section class="latest wrap-wide">
+      <div class="section-head">
+        <span class="eyebrow">latest entry</span>
+        <h2>what was written last.</h2>
+      </div>
+      <div class="latest-row" id="latest-entry"></div>
+    </section>
+
+    <div class="divider"><span>✦ currently ✦</span></div>
+
+    <!-- CURRENTLY MODULE -->
+    <section class="wrap-wide">
+      <div class="currently" id="currently"></div>
+    </section>
+
+    <!-- RECENT IMAGES STRIP -->
+    <section class="recent wrap-wide">
+      <div class="section-head">
+        <span class="eyebrow">from the camera roll</span>
+        <h2>selected recent images.</h2>
+        <a class="more" href="gallery.html">view the full archive →</a>
+      </div>
+      <div class="strip" id="recent-strip"></div>
+    </section>
+
+    <!-- COLOPHON -->
+    <section class="wrap-narrow colophon">
+      <span class="eyebrow">colophon</span>
+      <h2>about this archive.</h2>
+      <p>june is a private digital diary. the kind of place you might find in 2010 if you had the right URL and knew the right person. there is no algorithm, no comments, no metrics beyond a small counter that has been counting since the start.</p>
+      <p>posts are written in lisbon, paris, and occasionally in transit. photographs are taken on a mamiya 7, a contax t2, a polaroid sx-70, and an iphone that takes better pictures than it deserves to. the design is made by hand. the content is made by hand. the visitor counter is, in fact, a real counter.</p>
+      <p class="hand" style="margin-top:1.5rem">— with care, june</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <h4>navigate</h4>
+      <ul>
+        <li><a href="index.html">home</a></li>
+        <li><a href="journal.html">journal</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="via.html">via</a></li>
+        <li><a href="shrine.html">shrine</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>elsewhere</h4>
+      <ul>
+        <li><a href="#">are.na</a></li>
+        <li><a href="#">tumblr (archived)</a></li>
+        <li><a href="#">vsco (gone)</a></li>
+        <li><a href="#">letterboxd</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>colophon</h4>
+      <ul>
+        <li>hand-coded</li>
+        <li>no tracking</li>
+        <li>no ai</li>
+        <li>made with care</li>
+      </ul>
+    </div>
+    <div class="credit">
+      <span>© 2019 → <span class="last-updated">—</span> · june ☆</span>
+      <span>all photographs are mine, unless otherwise noted</span>
+    </div>
+  </footer>
+
+  <button class="ambient" title="optional ambient sound">
+    <span class="led"></span>
+    <span class="lbl">ambient off</span>
+  </button>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

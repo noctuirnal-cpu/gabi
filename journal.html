@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>journal — june ☆</title>
+  <meta name="description" content="the journal of june — diary entries, photo dumps, scanned pages, lists, and playlists.">
+  <meta name="theme-color" content="#f3ede4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>☆</text></svg>">
+  <style>
+    /* page-specific bits */
+    .journal-hero {
+      padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+    }
+    .journal-hero h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+    }
+    .journal-hero h1 em { font-style: italic; color: var(--rose-deep); }
+    .journal-hero .stamp {
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      color: var(--ink-mute);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .journal-list-wrap {
+      padding: 2rem var(--gutter) 6rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .journal-list-wrap .count {
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      color: var(--ink-mute);
+      margin-bottom: 1.5rem;
+      text-transform: lowercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* single post */
+    #post-root { background: var(--paper); }
+
+    /* tags */
+    .post-foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .post-foot-row { margin-top: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .link-btn {
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--ink-mute);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.7rem;
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+    }
+    .link-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+    .dump-fig { margin: 0 0 1.5rem; }
+    .dump-fig img { width: 100%; }
+    .dump-fig .hand { display: block; margin-top: 0.4rem; color: var(--ink-soft); }
+
+    .annotation { font-size: var(--step-0); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="word">june<span class="star">☆</span></div>
+      <div class="sub">opening the journal</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="primary">
+    <a class="brand" href="index.html">
+      june<span class="star">☆</span>
+      <small>archive</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="journal.html">journal</a></li>
+      <li><a href="gallery.html">gallery</a></li>
+      <li><a href="via.html">via</a></li>
+      <li><a href="shrine.html">shrine</a></li>
+    </ul>
+    <div class="nav-meta"></div>
+  </nav>
+
+  <main id="main">
+
+    <h1 class="sr-only" id="journal-h1">Journal — june ☆</h1>
+    <section class="journal-hero">
+      <div>
+        <span class="eyebrow">section 02 · journal</span>
+        <h2 class="hero-title">what was <em>written</em>.</h2>
+        <p class="muted italic" style="max-width: 38ch; margin-top: 0.75rem">diary entries, photo dumps, scanned pages, lists, playlists, the occasional private entry. not all of them are for you.</p>
+      </div>
+      <div class="stamp">
+        <span class="num" id="journal-count">— entries</span>
+        <span>indexed by date</span>
+      </div>
+    </section>
+
+    <!-- INDEX -->
+    <section class="journal-list-wrap" id="journal-index">
+      <p class="count">↓ most recent first</p>
+      <ul class="archive" id="journal-list"></ul>
+    </section>
+
+    <!-- SINGLE POST (rendered when ?id= is present) -->
+    <section id="post-root" style="display:none"></section>
+    <nav class="post-nav" id="post-nav" style="display:none"></nav>
+
+  </main>
+
+  <footer class="foot">
+    <div>
+      <h4>navigate</h4>
+      <ul>
+        <li><a href="index.html">home</a></li>
+        <li><a href="journal.html">journal</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="via.html">via</a></li>
+        <li><a href="shrine.html">shrine</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>formats</h4>
+      <ul>
+        <li>text-only diary</li>
+        <li>photo dump</li>
+        <li>scanned notebook</li>
+        <li>editorial</li>
+        <li>list · playlist · private</li>
+      </ul>
+    </div>
+    <div>
+      <h4>colophon</h4>
+      <ul>
+        <li>hand-coded</li>
+        <li>no tracking</li>
+        <li>no ai</li>
+      </ul>
+    </div>
+    <div class="credit">
+      <span>© june ☆</span>
+      <span>archive entry from the journal</span>
+    </div>
+  </footer>
+
+  <button class="ambient" title="optional ambient sound">
+    <span class="led"></span>
+    <span class="lbl">ambient off</span>
+  </button>
+
+  <script src="js/site.js"></script>
+  <script>
+    // show single post if ?id present, otherwise show index
+    (() => {
+      const has = new URLSearchParams(location.search).has("id");
+      const idx = document.getElementById("journal-index");
+      const post = document.getElementById("post-root");
+      const nav  = document.getElementById("post-nav");
+      if (has) { idx.style.display = "none"; post.style.display = ""; nav.style.display = ""; }
+    })();
+  </script>
+</body>
+</html>

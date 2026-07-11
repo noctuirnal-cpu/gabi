@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>shrine — june ☆</title>
+  <meta name="description" content="the private room. drag the notes. play the ambient. sign the guestbook.">
+  <meta name="theme-color" content="#f3ede4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>☆</text></svg>">
+  <style>
+    /* shrine-specific */
+    .pixel-sticker {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .shrine-head {
+      padding: 3rem var(--gutter) 1rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .shrine-head h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+    }
+    .shrine-head h1 em { font-style: italic; color: var(--rose-deep); }
+    .shrine-head .sub {
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      color: var(--ink-mute);
+      text-transform: lowercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.75rem;
+    }
+
+    /* faux desktop window */
+    .win-about { max-width: 540px; }
+    .win-about .window-body { font-size: var(--step-0); }
+    .win-about h3 {
+      font-family: var(--font-display);
+      font-size: var(--step-3);
+      margin-bottom: 0.5rem;
+    }
+    .win-about p { font-style: italic; color: var(--ink-soft); }
+
+    .win-music { max-width: 380px; margin-left: auto; }
+    .win-music .window-body { padding-bottom: 1rem; }
+    .win-music ol { list-style: none; padding: 0; margin: 0.5rem 0 0; counter-reset: tr; }
+    .win-music li {
+      counter-increment: tr;
+      padding: 0.5rem 0 0.5rem 2rem;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--step--1);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      position: relative;
+    }
+    .win-music li::before {
+      content: counter(tr, decimal-leading-zero);
+      position: absolute;
+      left: 0; top: 0.55rem;
+      font-family: var(--font-mono);
+      color: var(--rose);
+    }
+    .win-music li .muted { font-family: var(--font-mono); font-size: var(--step--2); }
+    .win-music .now-playing {
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--ink-mute);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .win-music .now-playing .bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+    .win-music .now-playing .bar::after {
+      content: ""; position: absolute; left: 0; top: 0; height: 100%; width: 30%;
+      background: var(--rose); animation: scrub 4s linear infinite;
+    }
+    @keyframes scrub { from { left: -30%; } to { left: 100%; } }
+
+    .win-guest {
+      max-width: 460px;
+      margin: 0 auto 2.5rem;
+    }
+    .win-guest form {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .win-guest label {
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--ink-mute);
+      text-transform: lowercase;
+      letter-spacing: 0.06em;
+    }
+    .win-guest input, .win-guest textarea {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.5rem 0.6rem;
+      width: 100%;
+    }
+    .win-guest textarea { min-height: 80px; resize: vertical; }
+    .win-guest button {
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      text-transform: lowercase;
+      letter-spacing: 0.05em;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.5rem 0.9rem;
+      align-self: start;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .win-guest button:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+
+    .signatures {
+      margin-top: 1rem;
+      font-family: var(--font-hand);
+      font-size: var(--step-1);
+      color: var(--ink-soft);
+      display: grid;
+      gap: 0.3rem;
+    }
+    .signatures span::before { content: "♡ "; color: var(--rose); }
+
+    .mood-quiz {
+      text-align: center;
+      margin: 2.5rem auto;
+      max-width: 420px;
+      padding: 1.5rem;
+      border: 1px dashed var(--line);
+    }
+    .mood-quiz button {
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      border: 1px solid var(--ink);
+      padding: 0.4rem 0.8rem;
+      margin: 0.25rem;
+      background: var(--paper);
+    }
+    .mood-quiz button:hover { background: var(--cream); }
+    .mood-quiz .result {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--step-2);
+      color: var(--rose-deep);
+      margin-top: 1rem;
+      min-height: 2.4em;
+    }
+
+    /* keyboard nav bar */
+    .kb-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--ink-mute);
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .kb-bar kbd {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.15rem 0.4rem;
+      border-radius: 2px;
+      margin: 0 0.15rem;
+      font-family: var(--font-mono);
+    }
+
+    .stamp-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+    }
+    .stamp-row .stamp { transform: rotate(-6deg); }
+    .stamp-row .stamp.r2 { transform: rotate(3deg); }
+    .stamp-row .stamp.r3 { transform: rotate(-1deg); }
+    .stamp-row .stamp.r4 { transform: rotate(7deg); }
+
+    .fav-links {
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+    .fav-links ul {
+      list-style: none; padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .fav-links a {
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+      background: none;
+      display: block;
+      border: 1px solid var(--line);
+      padding: 0.5rem 0.75rem;
+    }
+    .fav-links a:hover { border-color: var(--ink); }
+    .fav-links a::before { content: "↗ "; color: var(--rose); }
+
+    .secret {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 60;
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--ink-mute);
+      text-transform: lowercase;
+      letter-spacing: 0.08em;
+    }
+    .secret::before { content: "✦ "; color: var(--rose); }
+
+    /* cursor */
+    body.shrine-body { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><text y='22' font-size='22'>♡</text></svg>") 4 4, auto; }
+    body.shrine-body a, body.shrine-body button { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><text y='22' font-size='22'>✿</text></svg>") 4 4, pointer; }
+  </style>
+</head>
+<body class="shrine-body">
+  <a class="skip" href="#main">skip to content</a>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="word">june<span class="star">☆</span></div>
+      <div class="sub">entering the room</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="primary">
+    <a class="brand" href="index.html">
+      june<span class="star">☆</span>
+      <small>shrine</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="journal.html">journal</a></li>
+      <li><a href="gallery.html">gallery</a></li>
+      <li><a href="via.html">via</a></li>
+      <li><a href="shrine.html">shrine</a></li>
+    </ul>
+    <div class="nav-meta"></div>
+  </nav>
+
+  <main id="main">
+    <h1 class="sr-only">The shrine — june ☆</h1>
+    <section class="shrine-stage">
+
+      <header class="shrine-head" style="position: relative; z-index: 1;">
+        <span class="eyebrow">section 05 · the room</span>
+        <h2 class="hero-title">the <em>private</em> room.</h2>
+        <p class="sub">drag the notes around · sign the guestbook · play the ambient · take whatever you want</p>
+      </header>
+
+      <!-- about me window -->
+      <div class="window win-about" id="win-about" style="position: relative; z-index: 1;">
+        <div class="window-header">
+          <span>about_me.txt — readme</span>
+          <span class="window-dots"><span></span><span></span><span></span></span>
+        </div>
+        <div class="window-body">
+          <h3>hi, i'm june.</h3>
+          <p id="about-me">— a 22-year-old something who lives in a small apartment with too many books and one very opinionated cat.</p>
+          <p style="margin-top: 0.75rem"><strong style="font-family: var(--font-mono); font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-mute)">faq:</strong></p>
+          <ul style="list-style: none; padding: 0; margin: 0.5rem 0 0; font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-soft)">
+            <li>→ age: 22</li>
+            <li>→ location: lisbon, mostly</li>
+            <li>→ cameras: mamiya 7, contax t2, iphone</li>
+            <li>→ favourite colour: black, then this pink</li>
+            <li>→ favourite film: <em>la collectionneuse</em></li>
+            <li>→ currently: tired, romantic</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- music player window -->
+      <div class="window win-music" id="win-music">
+        <div class="window-header">
+          <span>♪ now_playing — soft_summer.exe</span>
+          <span class="window-dots"><span></span><span></span><span></span></span>
+        </div>
+        <div class="window-body">
+          <ol id="shrine-pl"></ol>
+          <div class="now-playing">
+            <span>now playing</span>
+            <span class="bar"></span>
+            <span>2:14</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- guestbook window -->
+      <div class="window win-guest" id="win-guest">
+        <div class="window-header">
+          <span>guestbook.txt — please be kind</span>
+          <span class="window-dots"><span></span><span></span><span></span></span>
+        </div>
+        <div class="window-body">
+          <p class="muted italic" style="margin: 0 0 0.5rem">leave a note. i read every single one. i don't reply to most, but i read them all.</p>
+          <form id="guest-form">
+            <label>your name (or alias)</label>
+            <input type="text" name="name" placeholder="a stranger from the internet" required>
+            <label>your note</label>
+            <textarea name="note" placeholder="hello, june. i read your entry about the rain and..." required></textarea>
+            <button type="submit">sign the guestbook ♡</button>
+          </form>
+          <div class="signatures" id="signatures">
+            <span>lila — your photo dumps made me cry a little, in a good way</span>
+            <span>s. from tokyo — found you through a friend's archived tumblr. hello.</span>
+            <span>m. — i have the same dress. i feel less alone in it now.</span>
+            <span>anon — the rain in lisbon entry. i read it four times. thank you.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- visitor counter -->
+      <div id="vc" style="text-align: center; margin: 2.5rem 0; position: relative; z-index: 1;"></div>
+
+      <!-- badges -->
+      <div class="badges" id="badges" style="position: relative; z-index: 1;"></div>
+
+      <!-- stamp row -->
+      <div class="stamp-row" style="position: relative; z-index: 1;">
+        <span class="stamp">approved by june</span>
+        <span class="stamp r2">soft web certified</span>
+        <span class="stamp r3">no ai, ever</span>
+        <span class="stamp r4">made with hands</span>
+      </div>
+
+      <!-- mood quiz -->
+      <div class="mood-quiz" style="position: relative; z-index: 1;">
+        <span class="eyebrow">little game</span>
+        <h4 style="font-family: var(--font-display); font-size: var(--step-2); margin: 0.5rem 0 1rem; font-style: italic; color: var(--ink)">what's your june mood?</h4>
+        <div>
+          <button data-mood="tender / nocturnal">tender / nocturnal</button>
+          <button data-mood="salty / windblown">salty / windblown</button>
+          <button data-mood="soft focus">soft focus</button>
+          <button data-mood="restless">restless</button>
+          <button data-mood="all black everything">all black everything</button>
+        </div>
+        <div class="result" id="mood-result">pick one to find out.</div>
+      </div>
+
+      <!-- favourite links -->
+      <div class="fav-links" style="position: relative; z-index: 1;">
+        <span class="eyebrow">favourite corners of the web</span>
+        <h3 style="font-family: var(--font-display); font-size: var(--step-3); margin: 0.5rem 0 0; font-style: italic">places i return to.</h3>
+        <ul>
+          <li><a href="#">are.na / june's wall</a></li>
+          <li><a href="#">the dream journal (archive)</a></li>
+          <li><a href="#">letterboxd / june</a></li>
+          <li><a href="#">mubi (private list)</a></li>
+          <li><a href="#">a blog that no longer exists</a></li>
+          <li><a href="#">a library in tokyo</a></li>
+        </ul>
+      </div>
+
+      <!-- webring -->
+      <div class="webring" style="position: relative; z-index: 1;">
+        <span class="eyebrow">webring · the soft web</span>
+        <ul class="webring-list" id="webring-list"></ul>
+        <p class="muted small italic" style="margin-top: 0.75rem">← prev · random · next →</p>
+      </div>
+
+      <!-- keyboard hint bar -->
+      <div class="kb-bar" style="position: relative; z-index: 1;">
+        <span>try pressing <kbd>J</kbd> <kbd>U</kbd> <kbd>N</kbd> <kbd>E</kbd></span>
+        <span>·</span>
+        <span>or just <kbd>click</kbd> the <span class="rose" style="color: var(--rose-deep)">rose</span> wordmark</span>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <h4>navigate</h4>
+      <ul>
+        <li><a href="index.html">home</a></li>
+        <li><a href="journal.html">journal</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="via.html">via</a></li>
+        <li><a href="shrine.html">shrine</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>this room</h4>
+      <ul>
+        <li>made by hand</li>
+        <li>best viewed in firefox</li>
+        <li>screen 1280×800+</li>
+        <li>do not be afraid</li>
+      </ul>
+    </div>
+    <div>
+      <h4>open hours</h4>
+      <ul>
+        <li>always</li>
+        <li>(but please be quiet)</li>
+      </ul>
+    </div>
+    <div class="credit">
+      <span>© june ☆</span>
+      <span>welcome to the room</span>
+    </div>
+  </footer>
+
+  <span class="secret">secret room · for friends only</span>
+
+  <button class="ambient" title="optional ambient sound">
+    <span class="led"></span>
+    <span class="lbl">ambient off</span>
+  </button>
+
+  <script src="js/site.js"></script>
+  <script>
+    /* shrine-specific JS */
+    // mood quiz
+    document.getElementById("mood-result");
+    document.querySelectorAll(".mood-quiz button").forEach(b => {
+      b.addEventListener("click", () => {
+        const r = document.getElementById("mood-result");
+        const responses = {
+          "tender / nocturnal":   "you are the rain in lisbon. you'd befriend the cat.",
+          "salty / windblown":    "you're the dress at the edge of the sea. you don't need saving.",
+          "soft focus":           "you're the kind of person who keeps polaroids in a shoebox. i trust you.",
+          "restless":             "you've been up for two nights and you look incredible. fair.",
+          "all black everything": "the coat, the slip, the cigarette silhouette. you and i would get along."
+        };
+        r.textContent = responses[b.dataset.mood] || "unclear. try again.";
+      });
+    });
+
+    // guestbook (local)
+    const form = document.getElementById("guest-form");
+    const sigs  = document.getElementById("signatures");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = fd.get("name") || "a stranger";
+      const note = (fd.get("note") || "").slice(0, 200);
+      const span = document.createElement("span");
+      span.textContent = `${name} — ${note}`;
+      span.style.color = "var(--rose-deep)";
+      sigs.prepend(span);
+      form.reset();
+    });
+
+    // easter egg: typing "june" on keyboard → all notes glow rose for a moment
+    let buf = "";
+    document.addEventListener("keydown", e => {
+      if (e.key.length === 1) {
+        buf = (buf + e.key).slice(-4).toLowerCase();
+        if (buf === "june") {
+          document.querySelectorAll(".note").forEach(n => {
+            n.style.transition = "transform 600ms var(--ease), box-shadow 600ms var(--ease)";
+            n.style.boxShadow = "0 0 24px var(--rose)";
+            setTimeout(() => n.style.boxShadow = "", 1200);
+          });
+          buf = "";
+        }
+      }
+    });
+
+    // pixel stickers are placed dynamically by site.js
+  </script>
+</body>
+</html>
